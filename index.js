@@ -1,3 +1,8 @@
+const buffer = require("buffer");
+if (!buffer.SlowBuffer) {
+  buffer.SlowBuffer = buffer.Buffer;
+}
+
 const express = require("express");
 const cors = require("cors");
 const { google } = require("googleapis");
@@ -46,7 +51,7 @@ app.get("/", async (req, res) => {
 });
 
 // Local development server
-if (process.env.NODE_ENV !== "production") {
+if (!process.env.VERCEL) {
   const PORT = 3000;
   app.listen(PORT, () => {
     console.log(`Local server running at http://localhost:${PORT}`);
